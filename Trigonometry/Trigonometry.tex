@@ -1,0 +1,1216 @@
+\documentclass[lecture, orange, toc=fancy, indicatelastpageofframe, footlinebox, nometaot]{OTHAWbeamer}
+
+\AtBeginDocument{%
+    \selectlanguage{ngerman}
+}
+
+\title{Trigonometrische Funktionen}
+\subtitle{Mathematics Starter \& Technical Language (MAT)\\Elementare Funktionen}
+\author{Datla Surya Appala Vijaya Ramaraju}
+\place{Amberg}
+\date{\today}
+\copyrightby{OTH Amberg-Weiden}
+
+\begin{document}
+
+% ------------------ SEITE 1 ------------------
+\maketitle
+
+% ------------------ SEITE 2 ------------------
+\begingroup
+\setbeamertemplate{frametitle}[OTHAW]
+\setbeamertemplate{footline}[OTHAW]
+\logowhite
+\setbeamertemplate{background}{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \path[fill=orange1]
+        let \p1=(current page.north east),
+        \p2=($(current page.south west)!0.55!(current page.south east) + (0, \beamerbotmargin + 5mm)$) in
+        (\p1) -- (\x2, \y1)
+        -- (\x2, \y2)
+        [rounded corners=10mm] -- (\x1, \y2)
+        [sharp corners] -- cycle;
+    \end{tikzpicture}% 
+}
+\begin{frame}
+\frametitle{Übersicht}
+
+\vspace{13mm}
+
+\noindent
+\makebox[11mm][l]{\usebeamerfont{tocsectionnumber}\usebeamercolor[bg]{section in toc}01}%
+\makebox[5mm][l]{\usebeamerfont{tocsectionnumber}\usebeamercolor[bg]{section in toc}|}%
+\hspace{2mm}{\usebeamerfont{tocsectionname}\usebeamercolor[fg]{section in toc}Einführung in Sinus und Kosinus}
+
+\vspace{13mm}
+
+\noindent
+\makebox[11mm][l]{\usebeamerfont{tocsectionnumber}\usebeamercolor[bg]{section in toc}02}%
+\makebox[5mm][l]{\usebeamerfont{tocsectionnumber}\usebeamercolor[bg]{section in toc}|}%
+\hspace{2mm}{\usebeamerfont{tocsectionname}\usebeamercolor[fg]{section in toc}Tangensfunktion}
+
+\end{frame}
+\endgroup
+
+% ------------------ SEITE 3 ------------------
+\section{Einführung in Sinus und Kosinus}
+
+\begin{frame}
+\frametitle{Einführung in Sinus und Kosinus}
+
+\vspace*{-3mm}
+\footnotesize
+\begin{block}{Grundformeln}
+\[
+\sin(\alpha)=\frac{\text{Gegenkathete}}{\text{Hypotenuse}}
+\qquad
+\cos(\alpha)=\frac{\text{Ankathete}}{\text{Hypotenuse}}
+\]
+\end{block}
+
+\vspace{1mm}
+
+\begin{columns}[T,onlytextwidth]
+
+% -------- LEFT: DEFINITION --------
+\column{0.50\textwidth}
+\begingroup
+\setlength{\leftmargini}{14pt}
+\setlength{\labelsep}{5pt}
+\begin{itemize}
+    \linespread{1.22}\selectfont
+    \setlength{\itemsep}{4pt}
+    \setlength{\parsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \raggedright
+    \item Sinus und Kosinus beschreiben das Verhältnis in einem rechtwinkligen Dreieck.
+    \item Der Winkel $\alpha$ bestimmt Gegenkathete und Ankathete.
+    \item Die Hypotenuse liegt gegenüber dem rechten Winkel.
+\end{itemize}
+\endgroup
+
+% -------- RIGHT: TRIANGLE AND CALCULATION --------
+\column{0.50\textwidth}
+\centering
+\vspace{0mm}
+\begin{tikzpicture}[scale=0.76, every node/.style={font=\scriptsize}]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (4,0);
+    \coordinate (C) at (4,3);
+
+    \draw[line width=1.1pt] (A) -- (B) -- (C) -- cycle;
+    \draw[line width=0.75pt] (3.66,0) -- (3.66,0.34) -- (4,0.34);
+
+    \draw[->, draw=orange1, line width=0.85pt] (0.72,0) arc[start angle=0, end angle=37, radius=0.72];
+    \node[orange1] at (0.98,0.28) {$\alpha$};
+
+    \draw[line width=1.15pt, draw=orange1] (A) -- (B);
+    \draw[line width=1.15pt, draw=orange1] (B) -- (C);
+
+    \node[below] at (2,0) {Ankathete $=4$};
+    \node[right] at (4,1.5) {Gegenkathete $=3$};
+    \node[above left] at (2,1.5) {Hypotenuse $=5$};
+\end{tikzpicture}
+
+\vspace{1mm}
+
+\scriptsize
+\[
+\sin(\alpha)=\frac{3}{5}=0{,}6
+\qquad
+\cos(\alpha)=\frac{4}{5}=0{,}8
+\]
+
+\end{columns}
+
+\end{frame}
+
+% ------------------ SEITE 4 ------------------
+\begin{frame}
+\frametitle{Einheitskreis und trigonometrische Funktionen}
+
+\vspace*{-2mm}
+\small
+\begin{block}{Der Einheitskreis}
+Der Einheitskreis ist ein Kreis mit Radius $1$ und Mittelpunkt im Ursprung.
+\end{block}
+
+\vspace{2mm}
+
+\begin{columns}[T,onlytextwidth]
+
+% -------- LINKS: KURZE ZUSAMMENFASSUNG --------
+\column{0.43\textwidth}
+\begingroup
+\setlength{\leftmargini}{14pt}
+\setlength{\labelsep}{5pt}
+\begin{itemize}
+    \linespread{1.22}\selectfont
+    \setlength{\itemsep}{4pt}
+    \setlength{\parsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \raggedright
+    \item Punkt $P=(x,y)$ liegt auf dem Einheitskreis.
+    \item $x^2+y^2=1$ ist die Gleichung des Einheitskreises.
+    \item $\theta$ wird von der positiven $x$-Achse aus gemessen.
+    \item \textbf{$\cos(\theta)=x$} und \textbf{$\sin(\theta)=y$}
+\end{itemize}
+\endgroup
+
+% -------- RECHTS: EINHEITSKREIS MIT PROJEKTIONEN --------
+\column{0.55\textwidth}
+\centering
+\vspace{0mm}
+\begin{tikzpicture}[scale=1.75, every node/.style={font=\scriptsize}]
+    \coordinate (O) at (0,0);
+    \coordinate (P) at ({cos(45)},{sin(45)});
+    \coordinate (X) at ({cos(45)},0);
+    \coordinate (Y) at (0,{sin(45)});
+
+    \draw[->, line width=0.75pt] (-1.18,0) -- (1.28,0) node[right] {$x$};
+    \draw[->, line width=0.75pt] (0,-1.18) -- (0,1.28) node[above] {$y$};
+    \draw[line width=1.1pt] (O) circle (1);
+
+    \draw[line width=1pt, draw=orange1, ->] (O) -- (P);
+    \draw[dashed, line width=0.65pt] (P) -- (X);
+    \draw[dashed, line width=0.65pt] (P) -- (Y);
+
+    \draw[line width=1.3pt, draw=orange1] (O) -- (X)
+        node[pos=0.68, below] {$x=\cos(\theta)$};
+    \draw[line width=1.3pt, draw=orange1] (X) -- (P)
+        node[midway, right] {$y=\sin(\theta)$};
+
+    \draw[->, line width=0.8pt, draw=orange1] (0.3,0)
+        arc[start angle=0, end angle=45, radius=0.3];
+    \node[orange1] at (0.43,0.15) {$\theta$};
+
+    \filldraw[fill=orange1, draw=orange1] (P) circle (0.028);
+    \node[above right] at (P) {$P=(x,y)$};
+    \node[below left] at (O) {$0$};
+    \node[below] at (1.08,0) {$1$};
+    \node[left] at (0,1.08) {$1$};
+\end{tikzpicture}
+
+\end{columns}
+
+\end{frame}
+
+
+% ------------------ SEITE 5 ------------------
+\begin{frame}
+\frametitle{Graphen von Sinus und Kosinus}
+
+\vspace*{-2mm}
+\small
+\begin{block}{Definitions- und Wertebereich}
+\centering
+\vspace{0.3mm}
+\begin{minipage}{0.92\textwidth}
+\centering\footnotesize
+Sinus und Kosinus sind für alle reellen Zahlen definiert und ihre Werte liegen im Intervall $[-1,1]$.\\[-0.3mm]
+$D_{\sin}=D_{\cos}=\mathbb{R}$\qquad
+$W_{\sin}=W_{\cos}=[-1,1]$
+\end{minipage}
+\vspace{0.3mm}
+\end{block}
+
+\vspace{3mm}
+
+\begin{columns}[T,onlytextwidth]
+
+% -------- LINKS: EIGENSCHAFTEN --------
+\column{0.43\textwidth}
+\begingroup
+\setlength{\leftmargini}{14pt}
+\setlength{\labelsep}{5pt}
+\begin{itemize}
+    \footnotesize\linespread{1.2}\selectfont
+    \setlength{\itemsep}{3pt}
+    \setlength{\parsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \raggedright
+    \item Sinus und Kosinus haben die gleiche Amplitude und die gleiche Periode.
+    \item Die Graphen sind gegeneinander verschoben.
+    \item Verschiebung: $\frac{\pi}{2}$
+\end{itemize}
+\endgroup
+
+\vspace{3mm}
+{\tiny\href{https://www.ombplus.de/ombplus/link/ElemenFunkti/TrigonFuncti}{Interaktiver Graph}}
+
+% -------- RECHTS: WELLEN --------
+\column{0.54\textwidth}
+\centering
+\vspace{0mm}
+\begin{tikzpicture}[x=0.62cm, y=0.9cm, every node/.style={font=\scriptsize}]
+    \draw[->, line width=0.8pt] (-0.35,0) -- (6.65,0) node[right] {$x$};
+    \draw[->, line width=0.8pt] (0,-1.35) -- (0,1.35) node[above] {$y$};
+
+    \draw[dashed, line width=0.4pt, gray] (-0.15,1) -- (6.45,1);
+    \draw[dashed, line width=0.4pt, gray] (-0.15,-1) -- (6.45,-1);
+
+    \foreach \x/\label in {0/$0$,1.5708/$\frac{\pi}{2}$,3.1416/$\pi$,4.7124/$\frac{3\pi}{2}$,6.2832/$2\pi$} {
+        \draw[line width=0.5pt] (\x,0.06) -- (\x,-0.06) node[below] {\label};
+    }
+    \foreach \y/\label in {-1/$-1$,1/$1$} {
+        \draw[line width=0.5pt] (0.06,\y) -- (-0.06,\y) node[left] {\label};
+    }
+
+    \draw[line width=1.3pt, draw=orange1, domain=0:6.2832, samples=130, smooth]
+        plot (\x,{sin(\x r)});
+    \draw[line width=1.3pt, draw=black, domain=0:6.2832, samples=130, smooth]
+        plot (\x,{cos(\x r)});
+
+    \draw[line width=1.3pt, draw=orange1] (1.1,-1.58) -- (1.55,-1.58) node[right, black] {$\sin(x)$};
+    \draw[line width=1.3pt, draw=black] (3.25,-1.58) -- (3.7,-1.58) node[right] {$\cos(x)$};
+\end{tikzpicture}
+
+\end{columns}
+
+\end{frame}
+
+
+% ------------------ SEITE 6 ------------------
+\begin{frame}
+\frametitle{Wichtige Werte von Sinus und Kosinus (Radiantmaß)}
+
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.9}
+
+\begin{block}{Kompakte Übersicht}
+\centering
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\hline
+$\boldsymbol{\theta}$ & $0$ & $\frac{\pi}{6}$ & $\frac{\pi}{4}$ & $\frac{\pi}{3}$ & $\frac{\pi}{2}$ & $\pi$ & $\frac{3\pi}{2}$ & $2\pi$ \\
+\hline
+$\boldsymbol{\sin(\theta)}$ & $0$ & $\frac{1}{2}$ & $\frac{\sqrt{2}}{2}$ & $\frac{\sqrt{3}}{2}$ & $1$ & $0$ & $-1$ & $0$ \\
+\hline
+$\boldsymbol{\cos(\theta)}$ & $1$ & $\frac{\sqrt{3}}{2}$ & $\frac{\sqrt{2}}{2}$ & $\frac{1}{2}$ & $0$ & $-1$ & $0$ & $1$ \\
+\hline
+\end{tabular}
+\end{block}
+
+\end{frame}
+
+
+% ------------------ SEITE 7 ------------------
+\begin{frame}
+\frametitle{Periodizität von Sinus und Kosinus}
+
+\vspace*{-2mm}
+\footnotesize
+\begin{block}{Periodische Funktionen}
+Sinus und Kosinus sind periodische Funktionen, deren Werte sich nach einem festen Intervall wiederholen.
+\end{block}
+
+\vspace{2mm}
+
+\begin{columns}[T,onlytextwidth]
+
+\column{0.48\textwidth}
+\begingroup
+\setlength{\leftmargini}{14pt}
+\setlength{\labelsep}{5pt}
+\begin{itemize}
+    \linespread{1.22}\selectfont
+    \setlength\itemsep{4pt}
+    \setlength{\parsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \raggedright
+    \item Die Periode von Sinus und Kosinus ist \textbf{$2\pi$}.
+    \item Nach einer Drehung um $2\pi$ sind die Werte gleich.
+\end{itemize}
+\endgroup
+
+\vspace{3mm}
+
+\begin{block}{Formeln}
+\[
+\begin{aligned}
+\sin(\theta+2\pi)&=\sin(\theta)\\
+\cos(\theta+2\pi)&=\cos(\theta)
+\end{aligned}
+\]
+\end{block}
+
+\column{0.48\textwidth}
+\centering
+\vspace{-1mm}
+\begin{tikzpicture}[scale=1.35, every node/.style={font=\scriptsize}]
+    \coordinate (O) at (0,0);
+    \coordinate (P) at ({cos(45)},{sin(45)});
+    \coordinate (X) at ({cos(45)},0);
+
+    \draw[->, line width=0.65pt] (-1.2,0) -- (1.3,0) node[right] {$x$};
+    \draw[->, line width=0.65pt] (0,-1.2) -- (0,1.3) node[above] {$y$};
+    \draw[line width=1pt] (O) circle (1);
+
+    \draw[line width=1pt, draw=orange1, ->] (O) -- (P);
+    \draw[dashed, line width=0.55pt] (P) -- (X);
+    \draw[->, draw=orange1, line width=0.75pt] (0.3,0)
+        arc[start angle=0, end angle=45, radius=0.3];
+    \node[orange1] at (0.45,0.14) {$\theta$};
+
+    \draw[->, draw=orange1, line width=1pt]
+        ({1.14*cos(45)},{1.14*sin(45)}) arc[start angle=45, end angle=390, radius=1.14];
+    \node[orange1] at (-0.1,-1.35) {$+2\pi$};
+
+    \filldraw[fill=orange1, draw=orange1] (P) circle (0.03);
+    \node[above right] at (P) {$P$};
+    \node[anchor=west] at (1.25,0.53) {gleicher Punkt};
+    \node[below left] at (O) {$0$};
+\end{tikzpicture}
+
+\end{columns}
+
+\end{frame}
+
+% ------------------ SEITE 8 ------------------
+\begin{frame}
+\frametitle{Beispiele: Periodizität}
+
+\vspace*{6mm}
+\small
+\begin{columns}[T,onlytextwidth]
+
+\column{0.48\textwidth}
+\begin{block}{Sinus-Beispiel}
+\begin{minipage}[t][37mm][t]{\linewidth}
+Sei
+\[
+\theta=\frac{\pi}{4}.
+\]
+\vspace{-1mm}
+\[
+\sin(\theta)=\frac{\sqrt{2}}{2}
+\]
+\vspace{-1mm}
+\[
+\sin(\theta+2\pi)
+=\sin\left(\frac{9\pi}{4}\right)
+=\frac{\sqrt{2}}{2}
+\]
+\end{minipage}
+\end{block}
+
+\column{0.04\textwidth}
+
+\column{0.48\textwidth}
+\begin{block}{Kosinus-Beispiel}
+\begin{minipage}[t][37mm][t]{\linewidth}
+Sei
+\[
+\theta=0.
+\]
+\vspace{-1mm}
+\[
+\cos(\theta)=1
+\]
+\vspace{-1mm}
+\[
+\cos(\theta+2\pi)
+=\cos(2\pi)
+=1
+\]
+\end{minipage}
+\end{block}
+
+\end{columns}
+
+\end{frame}
+
+
+% ------------------ SEITE 9 ------------------
+\begin{frame}
+\frametitle{Beziehung zwischen Sinus und Kosinus}
+
+\vspace{-6mm}
+\footnotesize
+\begin{block}{Phasenverschiebung}
+Sinus und Kosinus haben dieselbe Form und unterscheiden sich nur durch eine Phasenverschiebung um $\frac{\pi}{2}$.
+\end{block}
+
+\vspace{-4mm}
+
+\begin{columns}[T,onlytextwidth]
+
+\column{0.45\textwidth}
+\vspace{2mm}
+\begin{block}{Zusammenhang: Kosinus und Sinus}
+\[
+\cos(\theta)=\sin\left(\theta+\frac{\pi}{2}\right)
+\]
+\end{block}
+
+\vspace{4mm}
+\begin{itemize}
+    \setlength\itemsep{5pt}
+    \item Die Kosinusfunktion erhält man, indem man die Sinusfunktion um $\frac{\pi}{2}$ nach links verschiebt.
+\end{itemize}
+
+\column{0.52\textwidth}
+\centering
+\vspace{8mm}
+\begin{tikzpicture}[x=0.7502cm, y=0.8712cm, every node/.style={font=\scriptsize}]
+    \draw[->, line width=0.7pt] (-0.35,0) -- (6.65,0) node[right] {$\theta$};
+    \draw[->, line width=0.7pt] (0,-1.35) -- (0,1.55) node[above] {$y$};
+
+    \draw[dashed, line width=0.4pt, gray] (-0.15,1) -- (6.45,1);
+    \draw[dashed, line width=0.4pt, gray] (-0.15,-1) -- (6.45,-1);
+
+    \foreach \x/\label in {0/$0$,1.5708/$\frac{\pi}{2}$,3.1416/$\pi$,4.7124/$\frac{3\pi}{2}$,6.2832/$2\pi$} {
+        \draw[line width=0.45pt] (\x,0.06) -- (\x,-0.06) node[below] {\label};
+    }
+    \foreach \y/\label in {-1/$-1$,1/$1$} {
+        \draw[line width=0.45pt] (0.06,\y) -- (-0.06,\y) node[left] {\label};
+    }
+
+    \draw[line width=1.2pt, draw=orange1, domain=0:6.2832, samples=130, smooth]
+        plot (\x,{sin(\x r)});
+    \draw[line width=1.2pt, draw=black, domain=0:6.2832, samples=130, smooth]
+        plot (\x,{cos(\x r)});
+
+    \draw[->, draw=orange1, line width=0.9pt] (1.5708,1.45) -- (0,1.45)
+        node[midway, above, xshift=6mm] {$\frac{\pi}{2}$ nach links};
+    \draw[line width=1.2pt, draw=orange1] (0.65,-1.65) -- (1.1,-1.65) node[right, black] {$\sin(\theta)$};
+    \draw[line width=1.2pt, draw=black] (3.25,-1.65) -- (3.7,-1.65) node[right] {$\cos(\theta)$};
+\end{tikzpicture}
+
+\end{columns}
+
+\end{frame}
+
+% ------------------ SEITE 10 ------------------
+\begin{frame}
+\frametitle{Beziehung zwischen Sinus und Kosinus}
+
+\vspace{-6mm}
+\footnotesize
+
+\begin{columns}[T,onlytextwidth]
+
+\column{0.45\textwidth}
+\begin{block}{Zusammenhang: Sinus und Kosinus}
+\[
+\sin(\theta)=\cos\left(\theta-\frac{\pi}{2}\right)
+\]
+\end{block}
+
+\vspace{6mm}
+\begin{itemize}
+    \setlength\itemsep{5pt}
+    \item Die Sinusfunktion erhält man, indem man die Kosinusfunktion um $\frac{\pi}{2}$ nach rechts verschiebt.
+\end{itemize}
+
+\column{0.52\textwidth}
+\centering
+\vspace{2mm}
+\begin{tikzpicture}[x=0.7502cm, y=0.8712cm, every node/.style={font=\scriptsize}]
+    \draw[->, line width=0.7pt] (-0.35,0) -- (6.65,0) node[right] {$\theta$};
+    \draw[->, line width=0.7pt] (0,-1.35) -- (0,1.55) node[above] {$y$};
+
+    \draw[dashed, line width=0.4pt, gray] (-0.15,1) -- (6.45,1);
+    \draw[dashed, line width=0.4pt, gray] (-0.15,-1) -- (6.45,-1);
+
+    \foreach \x/\label in {0/$0$,1.5708/$\frac{\pi}{2}$,3.1416/$\pi$,4.7124/$\frac{3\pi}{2}$,6.2832/$2\pi$} {
+        \draw[line width=0.45pt] (\x,0.06) -- (\x,-0.06) node[below] {\label};
+    }
+    \foreach \y/\label in {-1/$-1$,1/$1$} {
+        \draw[line width=0.45pt] (0.06,\y) -- (-0.06,\y) node[left] {\label};
+    }
+
+    \draw[line width=1.2pt, draw=black, domain=0:6.2832, samples=130, smooth]
+        plot (\x,{cos(\x r)});
+    \draw[line width=1.2pt, draw=orange1, domain=0:6.2832, samples=130, smooth]
+        plot (\x,{sin(\x r)});
+
+    \draw[->, draw=orange1, line width=0.9pt] (0,1.45) -- (1.5708,1.45)
+        node[midway, above, xshift=6mm] {$\frac{\pi}{2}$ nach rechts};
+    \draw[line width=1.2pt, draw=orange1] (0.65,-1.65) -- (1.1,-1.65) node[right, black] {$\sin(\theta)$};
+    \draw[line width=1.2pt, draw=black] (3.25,-1.65) -- (3.7,-1.65) node[right] {$\cos(\theta)$};
+\end{tikzpicture}
+
+\end{columns}
+
+\end{frame}
+
+
+% ------------------ SEITE 11 ------------------
+\begin{frame}
+\frametitle{Beispiele zur Phasenverschiebung}
+
+\vspace{-2mm}
+\scriptsize
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+
+\begin{columns}[T,onlytextwidth]
+
+\column{0.48\textwidth}
+\begin{block}{Kosinus aus Sinus -- Verschiebung nach links}
+\centering
+\begin{minipage}[c][27mm][c]{0.94\linewidth}
+\[
+\begin{gathered}
+\cos(x)=\sin\left(x+\frac{\pi}{2}\right)\\[1.5mm]
+\cos(0)=1\vphantom{\sin\left(\frac{\pi}{2}\right)}\\[1.5mm]
+\sin\left(0+\frac{\pi}{2}\right)=\sin\left(\frac{\pi}{2}\right)=1
+\end{gathered}
+\]
+\end{minipage}
+\end{block}
+
+\column{0.04\textwidth}
+
+\column{0.48\textwidth}
+\begin{block}{Sinus aus Kosinus -- Verschiebung nach rechts}
+\centering
+\begin{minipage}[c][27mm][c]{0.94\linewidth}
+\[
+\begin{gathered}
+\sin(x)=\cos\left(x-\frac{\pi}{2}\right)\\[1.5mm]
+\sin\left(\frac{\pi}{2}\right)=1\\[1.5mm]
+\cos\left(\frac{\pi}{2}-\frac{\pi}{2}\right)=\cos(0)=1
+\end{gathered}
+\]
+\end{minipage}
+\end{block}
+
+\end{columns}
+
+\end{frame}
+
+
+% ------------------ SEITE 12 ------------------
+\begin{frame}
+\frametitle{Komplementärwinkel-Identitäten}
+
+\vspace{-6mm}
+\scriptsize
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+
+\begin{block}{Zusammenhang zwischen Sinus und Kosinus}
+Komplementärwinkel ergänzen sich zu $\frac{\pi}{2}$. Für jeden Winkel $x$ gilt:
+
+\vspace{0.5mm}
+\centering
+\[
+\begin{array}{c}
+\cos\left(\frac{\pi}{2}-x\right)=\sin(x)\\[0.5mm]
+\sin\left(\frac{\pi}{2}-x\right)=\cos(x)
+\end{array}
+\]
+\vspace{0.5mm}
+\end{block}
+
+\vspace{1mm}
+
+\centering
+Sinus und Kosinus sind über Komplementärwinkel miteinander verbunden.
+
+\vspace{4mm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.23\textwidth}
+\end{column}
+\begin{column}{0.54\textwidth}
+\begin{block}{Beispiel}
+\centering
+\[
+\begin{array}{c}
+x=\frac{\pi}{3}\\[0.5mm]
+\cos\left(\frac{\pi}{2}-\frac{\pi}{3}\right)
+=\cos\left(\frac{\pi}{6}\right)=\frac{\sqrt{3}}{2}\\[0.5mm]
+\sin\left(\frac{\pi}{3}\right)
+=\frac{\sqrt{3}}{2}
+\end{array}
+\]
+\end{block}
+\end{column}
+\begin{column}{0.23\textwidth}
+\end{column}
+\end{columns}
+
+\end{frame}
+
+
+% ------------------ SEITE 13 ------------------
+\begin{frame}
+\frametitle{Nullstellen von Sinus- und Kosinusfunktionen}
+
+\vspace{-2mm}
+\scriptsize
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+
+\begin{block}{Inhalt}
+Nullstellen sind die $x$-Werte, bei denen $\sin(x)$ oder $\cos(x)$ gleich $0$ ist.
+\end{block}
+
+\vspace{2mm}
+
+\begin{columns}[T,onlytextwidth]
+
+\column{0.43\textwidth}
+\vspace{7mm}
+\textbf{Für $k\in\mathbb{Z}$:}
+
+\vspace{3mm}
+\textbf{Sinus:}
+\[
+\sin(k\pi)=0
+\]
+
+\vspace{5mm}
+\textbf{Kosinus:}
+\[
+\cos\left(\frac{\pi}{2}+k\pi\right)=0
+\]
+
+
+\column{0.60\textwidth}
+\centering
+\vspace{0mm}
+\begin{tikzpicture}[x=0.39cm, y=0.76cm, every node/.style={font=\tiny}]
+    \draw[->, line width=0.7pt] (-6.65,0) -- (6.85,0) node[right] {$x$};
+    \draw[->, line width=0.7pt] (0,-1.35) -- (0,1.45) node[above] {$y$};
+
+    \draw[dashed, line width=0.35pt, gray] (-6.5,1) -- (6.55,1);
+    \draw[dashed, line width=0.35pt, gray] (-6.5,-1) -- (6.55,-1);
+
+    \foreach \x/\label in {-6.2832/$-2\pi$,-4.7124/$-\frac{3\pi}{2}$,-3.1416/$-\pi$,-1.5708/$-\frac{\pi}{2}$,0/$0$,1.5708/$\frac{\pi}{2}$,3.1416/$\pi$,4.7124/$\frac{3\pi}{2}$,6.2832/$2\pi$} {
+        \draw[line width=0.4pt] (\x,0.06) -- (\x,-0.06) node[below] {\label};
+    }
+    \foreach \y/\label in {-1/$-1$,1/$1$} {
+        \draw[line width=0.4pt] (0.08,\y) -- (-0.08,\y) node[left] {\label};
+    }
+
+    \draw[line width=1.1pt, draw=orange1, domain=-6.2832:6.2832, samples=180, smooth]
+        plot (\x,{sin(\x r)});
+    \draw[line width=1.1pt, draw=black, domain=-6.2832:6.2832, samples=180, smooth]
+        plot (\x,{cos(\x r)});
+
+    \foreach \x in {-6.2832,-3.1416,0,3.1416,6.2832} {
+        \filldraw[fill=orange1, draw=orange1] (\x,0) circle (0.075);
+    }
+    \foreach \x in {-4.7124,-1.5708,1.5708,4.7124} {
+        \filldraw[fill=black, draw=black] (\x,0) circle (0.065);
+    }
+
+    \draw[line width=1.1pt, draw=orange1] (-6.1,-1.72) -- (-5.45,-1.72)
+        node[right, black] {$\sin(x)$};
+    \draw[line width=1.1pt, draw=black] (-2.85,-1.72) -- (-2.2,-1.72)
+        node[right] {$\cos(x)$};
+    \filldraw[fill=orange1, draw=orange1] (2.0,-1.72) circle (0.07);
+    \node[right] at (2.18,-1.72) {Sinus-Nullstellen};
+    \filldraw[fill=black, draw=black] (2.0,-2.05) circle (0.06);
+    \node[right] at (2.18,-2.05) {Kosinus-Nullstellen};
+\end{tikzpicture}
+
+\end{columns}
+
+\vspace{2mm}
+
+\centering
+Die Nullstellen von Sinus entsprechen den Extremstellen von Kosinus (und umgekehrt).
+
+\end{frame}
+
+% ------------------ SEITE 14 ------------------
+\begin{frame}
+\frametitle{Symmetrie am Einheitskreis}
+
+\vspace{-5mm}
+\scriptsize
+
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+
+\noindent\begin{minipage}{0.97\textwidth}
+\begin{block}{Koordinatenbezug}
+\centering
+\makebox[\linewidth][c]{Die Symmetrie entsteht durch die Spiegelung eines Punktes an der $x$-Achse.}
+
+\vspace{0.4mm}
+\[
+\begin{array}{c}
+\sin(-x)=-\sin(x)\\[1mm]
+\cos(-x)=\cos(x)
+\end{array}
+\]
+\vspace{-0.8mm}
+\end{block}
+\end{minipage}
+
+\vspace{2mm}
+
+\begin{columns}[T,onlytextwidth]
+
+\column{0.38\textwidth}
+
+\vspace{2mm}
+\textbf{Spiegelung:}
+
+\vspace{1.5mm}
+Beim Spiegeln an der $x$-Achse ändert sich das Vorzeichen von $\sin$, $\cos$ bleibt gleich.
+
+\column{0.60\textwidth}
+\centering
+\vspace{3mm}
+\begin{tikzpicture}[scale=1.26, every node/.style={font=\scriptsize}]
+    \coordinate (O) at (0,0);
+    \coordinate (P) at ({cos(38)},{sin(38)});
+    \coordinate (Q) at ({cos(38)},{-sin(38)});
+    \coordinate (X) at ({cos(38)},0);
+    \coordinate (Yp) at (0,{sin(38)});
+    \coordinate (Yn) at (0,{-sin(38)});
+
+    \draw[->, line width=0.75pt] (-1.2,0) -- (1.34,0);
+    \draw[->, line width=0.75pt] (0,-1.2) -- (0,1.25);
+    \draw[line width=1.1pt] (O) circle (1);
+    \node[below, orange1] at (-0.72,-0.03) {$x$-Achse};
+
+    \draw[line width=1pt, draw=orange1, ->] (O) -- (P);
+    \draw[line width=1pt, draw=orange1, ->] (O) -- (Q);
+    \draw[dashed, line width=1pt, draw=orange1, <->] (P) -- (Q);
+    \node[right, align=left, orange1] at (1.42,0) {Spiegelung\\an der $x$-Achse};
+
+    \draw[dashed, line width=0.55pt] (P) -- (X);
+    \draw[dashed, line width=0.55pt] (Q) -- (X);
+    \draw[dashed, line width=0.55pt] (P) -- (Yp);
+    \draw[dashed, line width=0.55pt] (Q) -- (Yn);
+
+    \draw[line width=1.2pt, draw=orange1] (O) -- (X);
+    \draw[line width=1.2pt, draw=orange1] (X) -- (P);
+    \draw[line width=1.2pt, draw=orange1] (X) -- (Q);
+
+    \draw[->, draw=orange1, line width=0.8pt] (0.28,0)
+        arc[start angle=0, end angle=38, radius=0.28];
+    \draw[->, draw=orange1, line width=0.8pt] (0.38,0)
+        arc[start angle=0, end angle=-38, radius=0.38];
+    \node[orange1] at (0.43,0.16) {$x$};
+    \node[orange1] at (0.53,-0.18) {$-x$};
+
+    \filldraw[fill=orange1, draw=orange1] (P) circle (0.025);
+    \filldraw[fill=orange1, draw=orange1] (Q) circle (0.025);
+    \node[above right] at (P) {$P=(x,y)$};
+    \node[below right] at (Q) {$Q=(x,-y)$};
+    \node[below left] at (O) {$0$};
+    \node[below] at (1.05,0) {$1$};
+    \node[above] at (-1.16,0) {$-1$};
+    \node[left] at (0,1.05) {$1$};
+    \node[left] at (0,-1.05) {$-1$};
+\end{tikzpicture}
+
+\end{columns}
+
+\end{frame}
+
+
+% ------------------ SEITE 15 ------------------
+\begin{frame}
+\frametitle{Symmetrieeigenschaften von Sinus und Kosinus}
+
+\vspace{-3mm}
+\scriptsize
+\begin{columns}[T,onlytextwidth]
+
+\column{0.48\textwidth}
+\begin{block}{Sinus: ungerade Funktion}
+\begin{minipage}[t][31mm][t]{\linewidth}
+\centering
+\[
+\sin(-x)=-\sin(x)
+\]
+
+\vspace{-1mm}
+\raggedright
+Die Sinusfunktion ist punktsymmetrisch zum Ursprung.
+
+\vspace{2mm}
+\textbf{Beispiel:}
+\centering
+\[
+\sin\left(-\frac{\pi}{6}\right)=-\frac{1}{2}
+\]
+\end{minipage}
+\end{block}
+
+\column{0.48\textwidth}
+\begin{block}{Kosinus: gerade Funktion}
+\begin{minipage}[t][31mm][t]{\linewidth}
+\centering
+\[
+\cos(-x)=\cos(x)
+\]
+
+\vspace{-1mm}
+\raggedright
+Die Kosinusfunktion ist achsensymmetrisch zur $y$-Achse.
+
+\vspace{2mm}
+\textbf{Beispiel:}
+\centering
+\[
+\cos\left(-\frac{\pi}{3}\right)=\frac{1}{2}
+\]
+\end{minipage}
+\end{block}
+
+\end{columns}
+
+\end{frame}
+
+
+% ------------------ SEITE 16 ------------------
+\section{Tangensfunktion}
+
+\begin{frame}
+\frametitle{Tangensfunktion und Eigenschaften}
+
+\vspace{-5mm}
+\footnotesize
+
+\begin{block}{Definition}
+Die Tangensfunktion ist das Verhältnis von Sinus und Kosinus.
+
+\[
+\tan(x)=\frac{\sin(x)}{\cos(x)}
+\]
+\end{block}
+
+\vspace{2mm}
+
+\begin{columns}[T,onlytextwidth]
+
+\column{0.43\textwidth}
+\begin{block}{Definitionsbereich}
+\centering
+\[
+\begin{aligned}
+D_{\tan}&=\mathbb{R}\setminus U,\\[1mm]
+U&=\left\{k\pi+\frac{\pi}{2}\mid k\in\mathbb{Z}\right\}
+\end{aligned}
+\]
+\end{block}
+
+\column{0.52\textwidth}
+\vspace{2mm}
+\begin{itemize}
+    \setlength\itemsep{5pt}
+    \item $\tan(x)$ ist nur definiert, wenn $\cos(x)\neq 0$.
+    \item Nicht definiert für:
+    \vspace{1mm}
+    \hspace*{6mm}$x=\frac{\pi}{2}+k\pi,\qquad k\in\mathbb{Z}$
+    \item Senkrechte Asymptoten an diesen Stellen.
+\end{itemize}
+
+\end{columns}
+
+\end{frame}
+
+
+% ------------------ SEITE 17 ------------------
+\begin{frame}
+\frametitle{Graph der Tangensfunktion}
+
+\vspace{-4mm}
+\centering
+\begin{tikzpicture}[x=0.70cm, y=1.00cm, every node/.style={font=\scriptsize}]
+    \def\ymax{2.45}
+    \def\ymin{-2.45}
+
+    \draw[->, line width=0.8pt] (-6.55,0) -- (6.75,0) node[right] {$x$};
+    \draw[->, line width=0.8pt] (0,-2.65) -- (0,2.75) node[above] {$y$};
+
+    \foreach \x/\label in {-6.2832/$-2\pi$,-4.7124/$-\frac{3\pi}{2}$,-3.1416/$-\pi$,-1.5708/$-\frac{\pi}{2}$,0/$0$,1.5708/$\frac{\pi}{2}$,3.1416/$\pi$,4.7124/$\frac{3\pi}{2}$,6.2832/$2\pi$} {
+        \draw[line width=0.45pt] (\x,0.06) -- (\x,-0.06) node[below] {\label};
+    }
+    \foreach \y/\label in {-2/$-2$,-1/$-1$,1/$1$,2/$2$} {
+        \draw[line width=0.45pt] (0.07,\y) -- (-0.07,\y) node[left] {\label};
+    }
+
+    \foreach \x in {-4.7124,-1.5708,1.5708,4.7124} {
+        \draw[dashed, line width=0.7pt, gray] (\x,\ymin) -- (\x,\ymax);
+    }
+
+    \begin{scope}
+        \clip (-6.4,\ymin) rectangle (6.4,\ymax);
+        \draw[line width=1.15pt, draw=black, domain=-6.2832:-4.86, samples=80, smooth]
+            plot (\x,{tan(\x r)});
+        \draw[line width=1.15pt, draw=black, domain=-4.56:-1.72, samples=110, smooth]
+            plot (\x,{tan(\x r)});
+        \draw[line width=1.8pt, draw=orange1, domain=-1.42:1.42, samples=110, smooth]
+            plot (\x,{tan(\x r)});
+        \draw[line width=1.15pt, draw=black, domain=1.72:4.56, samples=110, smooth]
+            plot (\x,{tan(\x r)});
+        \draw[line width=1.15pt, draw=black, domain=4.86:6.2832, samples=80, smooth]
+            plot (\x,{tan(\x r)});
+    \end{scope}
+
+    \node[orange1, above left] at (0.95,1.25) {Hauptast};
+    \draw[line width=1.8pt, draw=black] (5.55,2.35) -- (6.0,2.35) node[right, black] {$y=\tan(x)$};
+    \draw[dashed, line width=0.7pt, gray] (5.55,2.05) -- (6.0,2.05) node[right, black] {Asymptoten};
+\end{tikzpicture}
+
+\vspace{1mm}
+\scriptsize
+Die Tangensfunktion ist in jedem Intervall zwischen zwei Asymptoten streng steigend.
+
+\end{frame}
+
+
+% ------------------ SEITE 18 ------------------
+\begin{frame}
+\frametitle{Periodizität der Tangensfunktion}
+
+\vspace{-2mm}
+\scriptsize
+\setbeamerfont{block title}{size=\footnotesize}
+\setbeamerfont{block body}{size=\scriptsize}
+
+\begin{block}{Periodizität}
+Die Tangensfunktion hat die Periode $\pi$, d. h. $\tan(x+k\pi)=\tan(x)$.
+\end{block}
+
+\vspace{1mm}
+\begin{itemize}
+    \setlength\itemsep{5pt}
+    \item Nach einer Verschiebung um $\pi$ wiederholt sich der Funktionswert.
+\end{itemize}
+
+\vspace{3mm}
+
+\begin{columns}[T,onlytextwidth]
+
+\column{0.46\textwidth}
+\begin{block}{Beispiel:}
+\centering
+\scriptsize
+$\tan\left(\frac{\pi}{4}+\pi\right)=\tan\left(\frac{\pi}{4}\right)=1$
+\end{block}
+
+\column{0.50\textwidth}
+\centering
+\vspace{-2mm}
+\begin{tikzpicture}[scale=1.45, every node/.style={font=\scriptsize}]
+    \coordinate (O) at (0,0);
+    \coordinate (P) at ({cos(35)},{sin(35)});
+    \coordinate (Q) at ({cos(215)},{sin(215)});
+
+    \draw[->, line width=0.7pt] (-1.28,0) -- (1.38,0) node[right] {$x$};
+    \draw[->, line width=0.7pt] (0,-1.28) -- (0,1.38) node[above] {$y$};
+    \draw[line width=1.05pt] (O) circle (1);
+
+    \draw[line width=1.2pt, draw=orange1] (Q) -- (P);
+    \draw[->, draw=orange1, line width=0.8pt] (0.32,0)
+        arc[start angle=0, end angle=35, radius=0.32];
+    \draw[->, draw=orange1, line width=0.8pt] (0.55,0)
+        arc[start angle=0, end angle=215, radius=0.55];
+
+    \draw[->, draw=black, line width=0.75pt]
+        ({1.13*cos(35)},{1.13*sin(35)}) arc[start angle=35, end angle=215, radius=1.13];
+
+    \filldraw[fill=orange1, draw=orange1] (P) circle (0.03);
+    \filldraw[fill=orange1, draw=orange1] (Q) circle (0.03);
+    \filldraw[fill=black, draw=black] (O) circle (0.02);
+
+    \node[above right] at (P) {$P$};
+    \node[below left] at (Q) {$P+\pi$};
+    \node[orange1] at (0.46,0.14) {$x$};
+    \node[orange1] at (-0.43,0.39) {$x+\pi$};
+    \node[black] at (-1.16,0.69) {$+\pi$};
+    \node[below left] at (O) {$0$};
+\end{tikzpicture}
+
+\end{columns}
+
+\end{frame}
+
+
+% ------------------ SEITE 19 ------------------
+\begin{frame}
+\frametitle{Symmetrie der Tangensfunktion}
+
+\vspace{-4mm}
+\scriptsize
+
+\begin{block}{Eigenschaft}
+\vspace{0.4mm}
+Die Tangensfunktion ist ungerade und punktsymmetrisch zum Ursprung.
+\vspace{0.4mm}
+\end{block}
+
+\vspace{3mm}
+
+\begin{columns}[T,onlytextwidth]
+
+\column{0.42\textwidth}
+\textbf{Beispiel:}
+
+\vspace{2mm}
+\centering
+\[
+\begin{aligned}
+\tan\left(\frac{\pi}{3}\right) &= \sqrt{3}\\[2mm]
+\tan\left(-\frac{\pi}{3}\right) &= -\sqrt{3}
+\end{aligned}
+\]
+
+\column{0.55\textwidth}
+\centering
+\vspace{-1mm}
+\begin{tikzpicture}[scale=1.12, every node/.style={font=\scriptsize}]
+    \coordinate (O) at (0,0);
+    \coordinate (P) at ({cos(45)},{sin(45)});
+    \coordinate (Q) at ({cos(-45)},{sin(-45)});
+    \coordinate (T) at (1,1);
+    \coordinate (S) at (1,-1);
+
+    \draw[->, line width=0.7pt] (-1.42,0) -- (1.56,0) node[right] {$x$};
+    \draw[->, line width=0.7pt] (0,-1.42) -- (0,1.56) node[above] {$y$};
+    \draw[line width=1.05pt] (O) circle (1);
+
+    \node[below left] at (O) {$0$};
+    \node[below] at (1.12,-0.03) {$1$};
+    \node[below] at (-1.12,-0.03) {$-1$};
+    \node[left] at (-0.05,1.12) {$1$};
+    \node[left] at (-0.05,-1.12) {$-1$};
+
+    \draw[dashed, line width=0.6pt, gray] (1,-1.25) -- (1,1.25);
+    \node[anchor=west] at (1.12,1.20) {Tangente};
+
+    \draw[line width=1.2pt, draw=orange1] (O) -- (P);
+    \draw[line width=1.2pt, draw=orange1] (O) -- (Q);
+    \draw[line width=1.1pt, draw=orange1] (P) -- (T);
+    \draw[line width=1.1pt, draw=orange1] (Q) -- (S);
+
+    \draw[->, draw=orange1, line width=0.8pt] (0.34,0)
+        arc[start angle=0, end angle=45, radius=0.34];
+    \draw[->, draw=orange1, line width=0.8pt] (0.50,0)
+        arc[start angle=0, end angle=-45, radius=0.50];
+
+    \filldraw[fill=orange1, draw=orange1] (P) circle (0.03);
+    \filldraw[fill=orange1, draw=orange1] (Q) circle (0.03);
+    \filldraw[fill=black, draw=black] (T) circle (0.025);
+    \filldraw[fill=black, draw=black] (S) circle (0.025);
+    \filldraw[fill=black, draw=black] (O) circle (0.02);
+
+    \node[anchor=west] at (1.12,0.88) {$\tan(x)$};
+    \node[anchor=west] at (1.12,-0.88) {$-\tan(x)$};
+    \node[orange1] at (0.47,0.17) {$x$};
+    \node[orange1] at (0.38,-0.31) {$-x$};
+\end{tikzpicture}
+
+\end{columns}
+
+\end{frame}
+
+
+% ------------------ SEITE 20 ------------------
+\begin{frame}
+\frametitle{Nullstellen der Tangensfunktion}
+
+\vspace{0mm}
+\scriptsize
+\setbeamerfont{block title}{size=\footnotesize}
+\setbeamerfont{block body}{size=\scriptsize}
+
+\begin{block}{Nullstellen}
+Die Nullstellen der Tangensfunktion liegen bei ganzzahligen Vielfachen von $\pi$.
+
+\vspace{1mm}
+$\tan(k\pi)=0,\qquad k\in\mathbb{Z}$
+\end{block}
+
+\vspace{6mm}
+
+\begin{columns}[T,onlytextwidth]
+
+\column{0.42\textwidth}
+\vspace{2mm}
+\textbf{Beispiel:}
+
+\vspace{3mm}
+\centering
+\[
+\tan(\pi)=0
+\]
+
+\column{0.55\textwidth}
+\centering
+\vspace{-2mm}
+\begin{tikzpicture}[scale=1.55, every node/.style={font=\scriptsize}]
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (-1,0);
+
+    \draw[->, line width=0.7pt] (-1.35,0) -- (1.35,0) node[right] {$x$};
+    \draw[->, line width=0.7pt] (0,-1.25) -- (0,1.35) node[above] {$y$};
+    \draw[line width=1.1pt] (O) circle (1);
+
+    \draw[line width=1.3pt, draw=orange1, ->] (O) -- (P);
+    \draw[->, draw=orange1, line width=0.8pt] (0.32,0)
+        arc[start angle=0, end angle=180, radius=0.32];
+
+    \filldraw[fill=orange1, draw=orange1] (P) circle (0.035);
+    \filldraw[fill=black, draw=black] (O) circle (0.02);
+
+    \node[below right] at (O) {$0$};
+    \node[below] at (1.08,0) {$1$};
+    \node[below] at (-1.18,0) {$-1$};
+    \node[left] at (0,1.08) {$1$};
+    \node[left] at (0,-1.08) {$-1$};
+
+    \node[above left] at (P) {$(-1,0)$};
+    \node[orange1] at (-0.05,0.48) {$\pi$};
+\end{tikzpicture}
+
+\end{columns}
+
+\end{frame}
+
+% ------------------ SEITE 21 ------------------
+\begin{frame}
+\frametitle{Fragen?}
+
+\begin{tikzpicture}[remember picture, overlay]
+    \node[inner sep=0pt, outer sep=0pt, opacity=0.12, anchor=south east]
+        at ($(current page.south east)+(10mm,-2mm)$)
+        {\includegraphics[width=0.35\paperwidth]{images/shapes-1.pdf}};
+\end{tikzpicture}
+
+\vspace{12mm}
+\centering
+{\Large\bfseries Fragen?}
+
+\vspace{11mm}
+
+\begin{block}{Referenzen}
+\tiny
+\raggedright
+\begin{itemize}
+    \setlength\itemsep{3pt}
+    \item[{[1]}] OMB+ Team, ``Trigonometric Functions,'' OMB Plus. [Online]. Available: \href{https://www.ombplus.de/ombplus/link/ElemenFunkti/TrigonFuncti}{\nolinkurl{https://www.ombplus.de/ombplus/link/ElemenFunkti/TrigonFuncti}}
+    \item[{[2]}] L. Johnson, ``Trigonometry Short Course Tutorial,'' Governors State University. [Online]. Available: \href{https://www.govst.edu/uploadedFiles/Academics/Colleges_and_Programs/CAS/Trigonometry_Short_Course_Tutorial_Lauren_Johnson.pdf}{\nolinkurl{https://www.govst.edu/uploadedFiles/Academics/Colleges_and_Programs/CAS/Trigonometry_Short_Course_Tutorial_Lauren_Johnson.pdf}}
+    \item[{[3]}] Khan Academy, ``Basic Trigonometry,'' [Online]. Available: \href{https://www.khanacademy.org/math/geometry-home/right-triangles-topic/intro-to-the-trig-ratios-geo/v/basic-trigonometry}{\nolinkurl{https://www.khanacademy.org/math/geometry-home/right-triangles-topic/intro-to-the-trig-ratios-geo/v/basic-trigonometry}}
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+% ------------------ SEITE 22 ------------------
+\begin{thankyouframe}
+\end{thankyouframe}
+
+\end{document}
